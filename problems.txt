@@ -1,0 +1,24 @@
+Problems, Solutions, Rationales and Considerations
+==================================================
+
+Which image library to use?
+Between System.Drawing, SkiaSharp and ImageSharp, the Windows requirement suggests System.Drawing is sufficient, and keeps the program lean given that GDI+ is included in Windows by default. SkiaSharp would be a performant cross-platform option.
+
+Argument parsing
+System.CommandLine is too elaborate; string[] args is sufficient.
+
+Fundamental inefficiency from choosing JPEG
+The JPEG algorithm introduces artifacts, so not all pixels will be black or white, but somewhere in the grayscale spectrum. This could make sense in the real world when scanning bar codes, but as presented a lossless format like PNG or lossless WebP would simplify (and speed up) processing of such images.
+
+Which .NET version?
+Latest LTS for longest support; i.e. .NET 10.
+A standalone binary would alleviate this concern, but this feels like a policy decision that I'm not privy to.
+
+Grayscale threshold
+Given JPEG artifacting, the threshold for determining whether a pixel is black or white could be refined. Given the sample images are of high quality (94/100 - is this an MSPaint default?), this is unlikely to be an issue if the samples are representative.
+
+Image vs Bitmap constructor
+Since only the Bitmap.GetPixel method is called, `Image.FromFile` was simplified to `new Bitmap`.
+
+Optimization
+There was no performance requirement and the sample images are sufficiently small to justify avoiding premature optimization (again assuming samples are representative).
